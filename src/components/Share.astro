@@ -1,18 +1,19 @@
 ---
 /**
- * Share row: copy link, the system share sheet (where supported),
+ * Share rail: copy link, the system share sheet (where supported),
  * and links to LinkedIn, X and Telegram. Shares the page's canonical URL.
+ *
+ * On wide screens it sticks beside the article's left edge, so the parent
+ * must be `position: relative`. On narrow screens it becomes a row at the end.
  */
 import Icon from './Icon.astro';
 
 interface Props {
   /** Text shared along with the link, usually the page title. */
   title: string;
-  /** Heading above the buttons, e.g. "Share this post". */
-  label?: string;
 }
 
-const { title, label = 'Share' } = Astro.props;
+const { title } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const u = encodeURIComponent(url);
 const t = encodeURIComponent(title);
@@ -24,21 +25,22 @@ const networks = [
 ] as const;
 ---
 
-<aside class="share" data-url={url} data-title={title}>
-  <p class="label">{label}</p>
-  <div class="buttons">
-    <button class="btn copy" type="button">
+<aside class="share" aria-label="Share" data-url={url} data-title={title}>
+  <div class="rail">
+    <p class="label">Share</p>
+    <button class="btn copy" type="button" aria-label="Copy link">
       <span class="icon-default"><Icon name="link" /></span>
       <span class="icon-done"><Icon name="check" /></span>
-      <span class="text" aria-live="polite">Copy link</span>
+      <span class="tip" aria-live="polite">Copy link</span>
     </button>
-    <button class="btn native" type="button" hidden>
+    <button class="btn native" type="button" aria-label="Share…" hidden>
       <Icon name="share" />
-      <span>Share…</span>
+      <span class="tip">Share…</span>
     </button>
     {networks.map((n) => (
-      <a class="btn round" href={n.href} target="_blank" rel="noopener" aria-label={`Share on ${n.name}`} title={`Share on ${n.name}`}>
+      <a class="btn" href={n.href} target="_blank" rel="noopener" aria-label={`Share on ${n.name}`}>
         <Icon name={n.icon} />
+        <span class="tip">{n.name}</span>
       </a>
     ))}
   </div>
@@ -58,6 +60,7 @@ const networks = [
       area.style.opacity = '0';
       document.body.append(area);
       area.select();
+      // Deprecated, but still the only fallback where the Clipboard API is blocked.
       const ok = document.execCommand('copy');
       area.remove();
       return ok;
@@ -69,19 +72,17 @@ const networks = [
     const title = box.dataset.title!;
 
     const copy = box.querySelector<HTMLButtonElement>('.copy')!;
-    const text = copy.querySelector('.text')!;
+    const tip = copy.querySelector('.tip')!;
     let timer: number | undefined;
     copy.addEventListener('click', async () => {
-      if (await copyText(url)) {
-        copy.classList.add('done');
-        text.textContent = 'Copied';
-      } else {
-        text.textContent = 'Copy failed';
-      }
+      const ok = await copyText(url);
+      copy.classList.toggle('done', ok);
+      copy.classList.add('show-tip');
+      tip.textContent = ok ? 'Copied!' : 'Copy failed';
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        copy.classList.remove('done');
-        text.textContent = 'Copy link';
+        copy.classList.remove('done', 'show-tip');
+        tip.textContent = 'Copy link';
       }, 2000);
     });
 
@@ -95,60 +96,80 @@ const networks = [
 </script>
 
 <style>
+  /* Narrow screens: a quiet row at the end of the article. */
   .share {
     margin-top: calc(var(--space) * 3);
-    padding-top: calc(var(--space) * 1.5);
+    padding-top: calc(var(--space) * 1.25);
     border-top: 1px solid var(--border);
   }
-  .label {
-    margin: 0 0 0.75rem;
-    color: var(--muted);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-  }
-  .buttons {
+  .rail {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
   }
+  .label {
+    margin: 0 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    width: 2.4rem;
     height: 2.4rem;
-    padding: 0 1rem;
+    padding: 0;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--surface);
-    color: var(--text);
-    font-size: 0.95rem;
+    color: var(--muted);
     cursor: pointer;
-    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.25s var(--ease);
   }
   .btn[hidden] { display: none; }
-  .round {
-    width: 2.4rem;
-    padding: 0;
-    color: var(--muted);
-  }
-  .btn:hover {
+  .btn:hover,
+  .btn:focus-visible {
     color: var(--accent-strong);
     border-color: var(--accent);
     background: var(--accent-soft);
-    transform: translateY(-2px);
     text-decoration: none;
   }
+  .btn:hover { transform: translateY(-2px); }
   .btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
+  /* Tooltip: above the button in the row, to the left of it in the rail. */
+  .tip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.15s, transform 0.2s var(--ease);
+  }
+  .btn:hover .tip,
+  .btn:focus-visible .tip,
+  .btn.show-tip .tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
   /* Copy button: swap the link icon for a check mark once copied. */
-  .copy span { display: inline-flex; }
-  .icon-done { display: none !important; }
+  .copy .icon-default { display: inline-flex; }
+  .copy .icon-done { display: none; }
   .copy.done {
     color: var(--accent-strong);
     border-color: var(--accent);
@@ -156,11 +177,66 @@ const networks = [
   }
   .copy.done .icon-default { display: none; }
   .copy.done .icon-done {
-    display: inline-flex !important;
+    display: inline-flex;
     animation: pop 0.35s var(--ease);
   }
   @keyframes pop {
     from { transform: scale(0.4); }
     to { transform: scale(1); }
+  }
+
+  /* Wide screens: a sticky vertical rail beside the article. */
+  @media (min-width: 60rem) {
+    .share {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 100%;
+      margin: 0 2.5rem 0 0;
+      padding: 5.5rem 0 0;
+      border: 0;
+    }
+    .rail {
+      position: sticky;
+      top: 2rem;
+      flex-direction: column;
+      gap: 0.6rem;
+      animation: rail-in 0.6s 0.5s var(--ease) both;
+    }
+    .label {
+      margin: 0 0 0.35rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.7rem;
+    }
+    .label::after {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 1.5rem;
+      margin-top: 0.6rem;
+      background: var(--border);
+      vertical-align: middle;
+    }
+    .btn:hover { transform: translateX(2px); }
+    .tip {
+      bottom: auto;
+      top: 50%;
+      left: auto;
+      right: calc(100% + 0.6rem);
+      transform: translate(4px, -50%);
+    }
+    .btn:hover .tip,
+    .btn:focus-visible .tip,
+    .btn.show-tip .tip {
+      transform: translate(0, -50%);
+    }
+  }
+  @keyframes rail-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail { animation: none; }
   }
 </style>

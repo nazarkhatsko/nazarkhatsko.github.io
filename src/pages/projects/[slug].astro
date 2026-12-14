@@ -52,11 +52,12 @@ const { Content } = await render(project);
 
     {image && <img class="screenshot reveal" style="--i: 3" src={image.src} alt={image.alt} decoding="async" />}
 
-    <Share title={`${title} — ${summary}`} label="Share this project" />
+    <Share title={`${title} — ${summary}`} />
   </article>
 </Base>
 
 <style>
+  article { position: relative; }
   h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.75rem); }
   .summary {
     margin: 0.5rem 0 calc(var(--space) * 1.25);
