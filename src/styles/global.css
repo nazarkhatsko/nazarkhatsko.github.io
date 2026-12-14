@@ -2,19 +2,19 @@
    Design tokens — change the whole look of the site from here.
    ============================================================ */
 :root {
-  /* Warm paper and terracotta. */
-  --bg: #faf6f0;
-  --surface: #fffdf9;
-  --text: #2b2420;
-  --muted: #776a5f;
-  --border: #ebe2d6;
-  --accent: #c2410c;
-  --accent-strong: #9a3412;
-  --accent-soft: #fbe9dd;
-  --on-accent: #fffaf5;
+  /* Off-white paper and forest green. */
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --text: #1f2a24;
+  --muted: #5f6d65;
+  --border: #e3e8e2;
+  --accent: #2f5d46;
+  --accent-strong: #234836;
+  --accent-soft: #e3ede6;
+  --on-accent: #f7fbf8;
 
-  /* Classic book serif from the system: no web font to download. */
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  /* EB Garamond is self-hosted (imported in Base.astro). */
+  --font-serif: 'EB Garamond', 'Iowan Old Style', Palatino, Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --width: 44rem;
@@ -31,30 +31,30 @@
 */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  /* Warm charcoal and ember. */
-  --bg: #16120f;
-  --surface: #201a16;
-  --text: #f3ece4;
-  --muted: #a89b8f;
-  --border: #322a24;
-  --accent: #f29a68;
-  --accent-strong: #f7b48c;
-  --accent-soft: #3a2519;
-  --on-accent: #1d130d;
+  /* Deep green-black and sage. */
+  --bg: #111714;
+  --surface: #18201b;
+  --text: #e8efe9;
+  --muted: #95a39a;
+  --border: #26322b;
+  --accent: #8fc2a2;
+  --accent-strong: #b0d6bd;
+  --accent-soft: #1e2d24;
+  --on-accent: #0e1511;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #16120f;
-    --surface: #201a16;
-    --text: #f3ece4;
-    --muted: #a89b8f;
-    --border: #322a24;
-    --accent: #f29a68;
-    --accent-strong: #f7b48c;
-    --accent-soft: #3a2519;
-    --on-accent: #1d130d;
+    --bg: #111714;
+    --surface: #18201b;
+    --text: #e8efe9;
+    --muted: #95a39a;
+    --border: #26322b;
+    --accent: #8fc2a2;
+    --accent-strong: #b0d6bd;
+    --accent-soft: #1e2d24;
+    --on-accent: #0e1511;
   }
 }
 
@@ -72,8 +72,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: 1.25rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s, color 0.3s;
 }
@@ -115,7 +115,7 @@ code {
   color: var(--muted);
   margin: 0 0 calc(var(--space) * 1.25);
 }
-/* A short terracotta dash before each section title. */
+/* A short accent dash before each section title. */
 .section-title::before {
   content: '';
   width: 1.25rem;
