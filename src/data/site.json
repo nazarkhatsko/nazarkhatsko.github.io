@@ -1,0 +1,13 @@
+{
+  "name": "Nazar Khatsko",
+  "role": "Software Engineer",
+  "bio": [
+    "Short intro about yourself goes here: who you are, what you build and what you care about.",
+    "A second line with your current focus — for example, the apps you are building right now."
+  ],
+  "location": "",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/nazarkhatsko" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nazarkhatsko/" }
+  ]
+}

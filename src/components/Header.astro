@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+
+const nav = [
+  { label: 'About', href: '/' },
+  { label: 'Posts', href: '/posts/' },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="container header">
+  <a class="logo" href="/">{site.name}</a>
+  <nav aria-label="Main">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: calc(var(--space) * 2);
+    padding-bottom: calc(var(--space) * 2);
+  }
+  .logo {
+    font-weight: 600;
+    color: var(--text);
+  }
+  nav {
+    display: flex;
+    gap: calc(var(--space) * 1.25);
+  }
+  nav a {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  nav a[aria-current='page'],
+  nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+</style>

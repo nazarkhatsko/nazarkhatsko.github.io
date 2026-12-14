@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/content';
+import { formatLongDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <p class="back"><a href="/posts/">← All posts</a></p>
+    <h1>{title}</h1>
+    <time class="muted" datetime={date.toISOString()}>{formatLongDate(date)}</time>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back { margin: 0 0 var(--space); font-size: 0.9rem; }
+  h1 { margin: 0 0 0.25rem; font-size: clamp(1.75rem, 5vw, 2.25rem); }
+  time { font-family: var(--font-mono); font-size: 0.9rem; }
+</style>
