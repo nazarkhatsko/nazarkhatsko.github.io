@@ -1,0 +1,26 @@
+#!/bin/sh
+# Rejects commit messages that do not follow the format in CONTRIBUTING.md.
+# Enabled by `npm install` (the "prepare" script sets core.hooksPath to .githooks).
+
+header=$(grep -v '^#' "$1" | sed -n '/./{p;q;}')
+
+# Let `git commit --fixup` / `--squash` through; they are squashed away before pushing.
+case "$header" in
+  fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+types='feat|fix|content|perf|refactor|style|docs|build|ci|chore|revert'
+pattern="^($types)(\([a-z0-9-]+\))?!?: [a-z0-9\"'\`].*[^.]$"
+
+if ! printf '%s' "$header" | grep -Eq "$pattern"; then
+  echo "commit-msg: invalid header: \"$header\"" >&2
+  echo "Expected: <type>(<optional scope>): <lowercase subject without trailing period>" >&2
+  echo "Types: $(echo "$types" | tr '|' ' ')" >&2
+  echo "See CONTRIBUTING.md." >&2
+  exit 1
+fi
+
+if [ "${#header}" -gt 72 ]; then
+  echo "commit-msg: header is ${#header} characters; keep it within 72." >&2
+  exit 1
+fi

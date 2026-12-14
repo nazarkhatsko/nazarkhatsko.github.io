@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "astro": "^7.5.1"

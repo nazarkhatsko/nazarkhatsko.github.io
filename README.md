@@ -68,6 +68,11 @@ src/
 └── styles/            Global styles and design tokens
 ```
 
+## Contributing
+
+Commit straight to `main` using Conventional Commits; a `commit-msg` hook enforces the format.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`: type-check, build, publish to GitHub Pages.
