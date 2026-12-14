@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/content';
 
@@ -7,6 +8,13 @@ const posts = await getPosts();
 ---
 
 <Base title="Posts" description="All posts, newest first.">
-  <h1>Posts</h1>
-  <PostList posts={posts} />
+  <a class="back-link reveal" href="/"><Icon name="arrow-left" size={14} /> Home</a>
+  <h1 class="reveal" style="--i: 1">Posts</h1>
+  <div class="reveal" style="--i: 2">
+    <PostList posts={posts} />
+  </div>
 </Base>
+
+<style>
+  h1 { margin: 0 0 var(--space); font-size: clamp(1.75rem, 5vw, 2.25rem); }
+</style>

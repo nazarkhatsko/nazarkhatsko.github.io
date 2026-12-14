@@ -1,8 +1,11 @@
+import type { IconName } from '../components/Icon.astro';
 import data from './site.json';
 
 export interface Link {
   label: string;
   url: string;
+  /** Optional icon shown next to the label. */
+  icon?: IconName;
 }
 
 export interface Site {
@@ -16,4 +19,4 @@ export interface Site {
 }
 
 /** Site-wide profile data. Edit the values in `site.json`; this file only adds types. */
-export const site: Site = data;
+export const site: Site = data as Site;

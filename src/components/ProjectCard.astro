@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -10,9 +11,13 @@ const { title, summary, tags, image } = project.data;
 ---
 
 <a class="card" href={`/projects/${project.id}/`}>
-  {image && <img class="cover" src={image.src} alt="" loading="lazy" decoding="async" />}
+  {image && (
+    <div class="cover">
+      <img src={image.src} alt="" loading="lazy" decoding="async" />
+    </div>
+  )}
   <div class="body">
-    <h3>{title} <span class="arrow" aria-hidden="true">→</span></h3>
+    <h3>{title} <span class="arrow"><Icon name="arrow-right" size={14} /></span></h3>
     <p>{summary}</p>
     {tags.length > 0 && (
       <ul class="tags">
@@ -31,22 +36,30 @@ const { title, summary, tags, image } = project.data;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--text);
-    transition: border-color 0.15s, transform 0.15s;
+    transition: border-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
   }
   .card:hover {
     border-color: var(--accent);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--text);
     text-decoration: none;
   }
   .cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .cover img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: 100%;
     object-fit: cover;
     /* Screenshots usually have the most telling part at the top. */
     object-position: top;
-    border-bottom: 1px solid var(--border);
+    transition: transform 0.5s var(--ease);
   }
+  .card:hover .cover img { transform: scale(1.04); }
   .body {
     display: flex;
     flex-direction: column;
@@ -55,14 +68,16 @@ const { title, summary, tags, image } = project.data;
     padding: calc(var(--space) * 1.25);
   }
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     margin: 0;
     font-size: 1.05rem;
   }
   .arrow {
-    display: inline-block;
+    display: inline-flex;
     color: var(--muted);
-    font-weight: 400;
-    transition: transform 0.15s, color 0.15s;
+    transition: transform 0.25s var(--ease), color 0.25s;
   }
   .card:hover .arrow {
     color: var(--accent);
@@ -78,11 +93,5 @@ const { title, summary, tags, image } = project.data;
   .tags {
     margin-top: auto;
     padding-top: 0.25rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .card,
-    .arrow { transition: none; }
-    .card:hover { transform: none; }
   }
 </style>

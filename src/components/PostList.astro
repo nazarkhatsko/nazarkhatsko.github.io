@@ -36,11 +36,14 @@ const { posts } = Astro.props;
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--border);
   }
-  li a { color: var(--text); }
+  li a {
+    color: var(--text);
+    transition: color 0.2s;
+  }
   li a:hover { color: var(--accent); }
   time {
     flex-shrink: 0;
-    color: var(--muted);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.85rem;
   }

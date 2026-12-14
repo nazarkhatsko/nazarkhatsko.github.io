@@ -7,7 +7,7 @@
   ],
   "location": "",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/nazarkhatsko" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nazarkhatsko/" }
+    { "label": "GitHub", "url": "https://github.com/nazarkhatsko", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nazarkhatsko/", "icon": "linkedin" }
   ]
 }

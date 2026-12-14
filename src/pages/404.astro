@@ -1,8 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Base title="Not found">
-  <h1>Page not found</h1>
-  <p class="muted">This page doesn't exist. <a href="/">Go to the home page →</a></p>
+  <div class="not-found reveal">
+    <p class="code">404</p>
+    <h1>This page wandered off</h1>
+    <p class="muted">It doesn't exist, or it moved somewhere else.</p>
+    <a class="back-link" href="/"><Icon name="arrow-left" size={14} /> Home</a>
+  </div>
 </Base>
+
+<style>
+  .not-found { padding-top: calc(var(--space) * 2); }
+  .code {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  h1 { margin: 0.25rem 0 0.5rem; }
+  .back-link { margin-top: var(--space); }
+</style>

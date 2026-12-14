@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../data/site';
@@ -14,18 +15,26 @@ const latestPosts = posts.slice(0, LATEST_POSTS);
 
 <Base>
   <section class="hero">
-    <h1>{site.name}</h1>
-    <p class="role">{site.role}{site.location && ` · ${site.location}`}</p>
-    {site.bio.map((paragraph) => <p>{paragraph}</p>)}
-    <ul class="links">
+    <p class="hello reveal">Hi there <span class="wave" aria-hidden="true">👋</span></p>
+    <h1 class="reveal" style="--i: 1">{site.name}</h1>
+    <p class="role reveal" style="--i: 2">{site.role}{site.location && ` · ${site.location}`}</p>
+    <div class="reveal" style="--i: 3">
+      {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <ul class="links reveal" style="--i: 4">
       {site.links.map((link) => (
-        <li><a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a></li>
+        <li>
+          <a href={link.url} target="_blank" rel="noopener">
+            {link.icon && <Icon name={link.icon} />}
+            <span>{link.label}</span>
+          </a>
+        </li>
       ))}
     </ul>
   </section>
 
   {projects.length > 0 && (
-    <section class="section">
+    <section class="section reveal" style="--i: 5">
       <h2 class="section-title">Projects</h2>
       <div class="grid">
         {projects.map((project) => <ProjectCard project={project} />)}
@@ -34,18 +43,38 @@ const latestPosts = posts.slice(0, LATEST_POSTS);
   )}
 
   {posts.length > 0 && (
-    <section class="section">
+    <section class="section reveal" style="--i: 6">
       <h2 class="section-title">Latest posts</h2>
       <PostList posts={latestPosts} />
-      {posts.length > LATEST_POSTS && <p><a href="/posts/">All posts →</a></p>}
+      {posts.length > LATEST_POSTS && (
+        <p><a class="more" href="/posts/">All posts <Icon name="arrow-right" size={14} /></a></p>
+      )}
     </section>
   )}
 </Base>
 
 <style>
+  .hero { padding-top: calc(var(--space) * 1.5); }
+  .hello {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .wave {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: wave 2.4s ease-in-out 0.8s 2;
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+  }
   .hero h1 {
-    font-size: clamp(2rem, 6vw, 2.75rem);
-    margin: calc(var(--space) * 2) 0 0.25rem;
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    margin: 0.25rem 0 0.25rem;
   }
   .role {
     color: var(--muted);
@@ -61,21 +90,33 @@ const latestPosts = posts.slice(0, LATEST_POSTS);
     padding: 0;
   }
   .links a {
-    display: inline-block;
-    padding: 0.35rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--surface);
     color: var(--text);
     font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
   }
   .links a:hover {
+    color: var(--accent-strong);
     border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
     text-decoration: none;
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: var(--space);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
   }
 </style>
