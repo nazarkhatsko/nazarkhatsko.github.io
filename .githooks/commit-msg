@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rejects commit messages that do not follow the format in CONTRIBUTING.md.
+# Rejects commit messages that do not follow the format in CLAUDE.md.
 # Enabled by `npm install` (the "prepare" script sets core.hooksPath to .githooks).
 
 header=$(grep -v '^#' "$1" | sed -n '/./{p;q;}')
@@ -16,7 +16,7 @@ if ! printf '%s' "$header" | grep -Eq "$pattern"; then
   echo "commit-msg: invalid header: \"$header\"" >&2
   echo "Expected: <type>(<optional scope>): <lowercase subject without trailing period>" >&2
   echo "Types: $(echo "$types" | tr '|' ' ')" >&2
-  echo "See CONTRIBUTING.md." >&2
+  echo "See CLAUDE.md." >&2
   exit 1
 fi
 
