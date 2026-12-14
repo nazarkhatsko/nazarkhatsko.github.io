@@ -18,7 +18,7 @@
 
 <br>
 
-*`// no bugs here — only undocumented features` 🐛✨*
+*`// TODO: think of a witty tagline` 📝✨*
 
 <br>
 
