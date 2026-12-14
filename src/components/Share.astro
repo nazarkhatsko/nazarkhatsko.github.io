@@ -1,0 +1,166 @@
+---
+/**
+ * Share row: copy link, the system share sheet (where supported),
+ * and links to LinkedIn, X and Telegram. Shares the page's canonical URL.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Text shared along with the link, usually the page title. */
+  title: string;
+  /** Heading above the buttons, e.g. "Share this post". */
+  label?: string;
+}
+
+const { title, label = 'Share' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+
+const networks = [
+  { name: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'X', icon: 'x', href: `https://x.com/intent/post?url=${u}&text=${t}` },
+  { name: 'Telegram', icon: 'telegram', href: `https://t.me/share/url?url=${u}&text=${t}` },
+] as const;
+---
+
+<aside class="share" data-url={url} data-title={title}>
+  <p class="label">{label}</p>
+  <div class="buttons">
+    <button class="btn copy" type="button">
+      <span class="icon-default"><Icon name="link" /></span>
+      <span class="icon-done"><Icon name="check" /></span>
+      <span class="text" aria-live="polite">Copy link</span>
+    </button>
+    <button class="btn native" type="button" hidden>
+      <Icon name="share" />
+      <span>Share…</span>
+    </button>
+    {networks.map((n) => (
+      <a class="btn round" href={n.href} target="_blank" rel="noopener" aria-label={`Share on ${n.name}`} title={`Share on ${n.name}`}>
+        <Icon name={n.icon} />
+      </a>
+    ))}
+  </div>
+</aside>
+
+<script>
+  /** Clipboard API first; fall back to a hidden textarea for older or restricted browsers. */
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    }
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('.share')) {
+    const url = box.dataset.url!;
+    const title = box.dataset.title!;
+
+    const copy = box.querySelector<HTMLButtonElement>('.copy')!;
+    const text = copy.querySelector('.text')!;
+    let timer: number | undefined;
+    copy.addEventListener('click', async () => {
+      if (await copyText(url)) {
+        copy.classList.add('done');
+        text.textContent = 'Copied';
+      } else {
+        text.textContent = 'Copy failed';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copy.classList.remove('done');
+        text.textContent = 'Copy link';
+      }, 2000);
+    });
+
+    // The system share sheet exists mostly on phones and Safari.
+    const native = box.querySelector<HTMLButtonElement>('.native')!;
+    if (navigator.share) {
+      native.hidden = false;
+      native.addEventListener('click', () => navigator.share({ title, url }).catch(() => {}));
+    }
+  }
+</script>
+
+<style>
+  .share {
+    margin-top: calc(var(--space) * 3);
+    padding-top: calc(var(--space) * 1.5);
+    border-top: 1px solid var(--border);
+  }
+  .label {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.4rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+  }
+  .btn[hidden] { display: none; }
+  .round {
+    width: 2.4rem;
+    padding: 0;
+    color: var(--muted);
+  }
+  .btn:hover {
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Copy button: swap the link icon for a check mark once copied. */
+  .copy span { display: inline-flex; }
+  .icon-done { display: none !important; }
+  .copy.done {
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .copy.done .icon-default { display: none; }
+  .copy.done .icon-done {
+    display: inline-flex !important;
+    animation: pop 0.35s var(--ease);
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); }
+    to { transform: scale(1); }
+  }
+</style>

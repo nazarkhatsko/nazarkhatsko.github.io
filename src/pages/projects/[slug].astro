@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import Share from '../../components/Share.astro';
 import { getProjects } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -50,6 +51,8 @@ const { Content } = await render(project);
     </div>
 
     {image && <img class="screenshot reveal" style="--i: 3" src={image.src} alt={image.alt} decoding="async" />}
+
+    <Share title={`${title} — ${summary}`} label="Share this project" />
   </article>
 </Base>
 
