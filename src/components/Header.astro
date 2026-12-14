@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
 const nav = [
@@ -20,6 +21,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     {nav.map((item) => (
       <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
     ))}
+    <ThemeToggle />
   </nav>
 </header>
 
@@ -36,12 +38,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     align-items: center;
     gap: 0.7rem;
     color: var(--text);
-    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
     font-size: 1.1rem;
   }
   .brand:hover { color: var(--text); text-decoration: none; }
   nav {
     display: flex;
+    align-items: center;
     gap: 0.25rem;
   }
   nav a {

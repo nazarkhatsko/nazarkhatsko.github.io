@@ -13,7 +13,8 @@
   --accent-soft: #fbe9dd;
   --on-accent: #fffaf5;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Classic book serif from the system: no web font to download. */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --width: 44rem;
@@ -23,9 +24,28 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+  Dark theme: chosen with the header toggle (data-theme="dark"),
+  or by the system when nothing was chosen.
+  Keep both blocks below identical.
+*/
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Warm charcoal and ember. */
+  --bg: #16120f;
+  --surface: #201a16;
+  --text: #f3ece4;
+  --muted: #a89b8f;
+  --border: #322a24;
+  --accent: #f29a68;
+  --accent-strong: #f7b48c;
+  --accent-soft: #3a2519;
+  --on-accent: #1d130d;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* Warm charcoal and ember. */
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
     --bg: #16120f;
     --surface: #201a16;
     --text: #f3ece4;
@@ -45,24 +65,27 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { color-scheme: light dark; }
+html { color-scheme: light; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
 }
+
+button { font: inherit; }
 
 ::selection { background: var(--accent-soft); color: var(--text); }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 
-h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
 
 code {
   font-family: var(--font-mono);
@@ -86,9 +109,9 @@ code {
   align-items: center;
   gap: 0.6rem;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   color: var(--muted);
   margin: 0 0 calc(var(--space) * 1.25);
 }

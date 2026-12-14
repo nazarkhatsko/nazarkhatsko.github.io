@@ -1,0 +1,89 @@
+---
+/**
+ * Light/dark switch. The choice is saved in localStorage ("theme");
+ * the inline script in Base.astro applies it before the page paints.
+ */
+---
+
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <g class="sun">
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+    </g>
+    <path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+
+  const current = () =>
+    root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  const apply = (theme: string) => {
+    root.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  };
+
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    // Cross-fade the whole page where the browser supports it.
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => apply(next));
+    } else {
+      apply(next);
+    }
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: 0.25rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, transform 0.4s var(--ease);
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(-15deg);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .sun,
+  .moon {
+    transform-origin: center;
+    transition: transform 0.5s var(--ease), opacity 0.3s;
+  }
+
+  /* Light: show the moon (switch to dark). Dark: show the sun. */
+  .sun { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  .moon { opacity: 1; transform: none; }
+
+  :global([data-theme='dark']) .sun { opacity: 1; transform: none; }
+  :global([data-theme='dark']) .moon { opacity: 0; transform: rotate(90deg) scale(0.4); }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .sun { opacity: 1; transform: none; }
+    :global(:root:not([data-theme='light'])) .moon { opacity: 0; transform: rotate(90deg) scale(0.4); }
+  }
+</style>
