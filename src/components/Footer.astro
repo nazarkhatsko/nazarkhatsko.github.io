@@ -8,6 +8,11 @@ const year = new Date().getFullYear();
 <footer class="container footer">
   <span>© {year} {site.name}</span>
   <span class="links">
+    {site.email && (
+      <a href={`mailto:${site.email}`} aria-label="Email" title={site.email}>
+        <Icon name="mail" size={18} />
+      </a>
+    )}
     {site.links.map((link) => (
       <a href={link.url} target="_blank" rel="noopener" aria-label={link.label} title={link.label}>
         {link.icon ? <Icon name={link.icon} size={18} /> : link.label}

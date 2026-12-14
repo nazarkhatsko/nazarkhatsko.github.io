@@ -6,6 +6,7 @@
     "A second line with your current focus — for example, the apps you are building right now."
   ],
   "location": "",
+  "email": "n@khatsko.me",
   "links": [
     { "label": "GitHub", "url": "https://github.com/nazarkhatsko", "icon": "github" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/nazarkhatsko/", "icon": "linkedin" }

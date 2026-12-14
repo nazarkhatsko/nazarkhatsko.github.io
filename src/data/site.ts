@@ -15,6 +15,8 @@ export interface Site {
   bio: string[];
   /** Optional; shown next to the role when not empty. */
   location?: string;
+  /** Optional; adds an "Email me" button on the home page and a footer icon. */
+  email?: string;
   links: Link[];
 }
 

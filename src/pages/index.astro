@@ -22,6 +22,14 @@ const latestPosts = posts.slice(0, LATEST_POSTS);
       {site.bio.map((paragraph) => <p>{paragraph}</p>)}
     </div>
     <ul class="links reveal" style="--i: 4">
+      {site.email && (
+        <li>
+          <a class="primary" href={`mailto:${site.email}`} title={site.email}>
+            <Icon name="mail" />
+            <span>Email me</span>
+          </a>
+        </li>
+      )}
       {site.links.map((link) => (
         <li>
           <a href={link.url} target="_blank" rel="noopener">
@@ -108,6 +116,17 @@ const latestPosts = posts.slice(0, LATEST_POSTS);
     background: var(--accent-soft);
     transform: translateY(-2px);
     text-decoration: none;
+  }
+  /* The email button leads the row, filled with the accent color. */
+  .links a.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .links a.primary:hover {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+    color: var(--on-accent);
   }
   .grid {
     display: grid;
