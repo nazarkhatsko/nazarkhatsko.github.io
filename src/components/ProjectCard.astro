@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, tags, image, icon } = project.data;
+const { title, summary, tags, image } = project.data;
 ---
 
 <a class="card" href={`/projects/${project.id}/`}>
@@ -17,7 +17,7 @@ const { title, summary, tags, image, icon } = project.data;
     </div>
   )}
   <div class="body">
-    <h3>{icon && <img class="icon" src={icon} alt="" width="28" height="28" loading="lazy" decoding="async" />}{title} <span class="arrow"><Icon name="arrow-right" size={14} /></span></h3>
+    <h3>{title} <span class="arrow"><Icon name="arrow-right" size={14} /></span></h3>
     <p>{summary}</p>
     {tags.length > 0 && (
       <ul class="tags">
@@ -73,12 +73,6 @@ const { title, summary, tags, image, icon } = project.data;
     gap: 0.4rem;
     margin: 0;
     font-size: 1.05rem;
-  }
-  .icon {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    margin-right: 0.2rem;
   }
   .arrow {
     display: inline-flex;

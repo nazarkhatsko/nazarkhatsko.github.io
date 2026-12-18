@@ -15,7 +15,6 @@ const posts = defineCollection({
 
 // Every .md file in src/content/projects becomes a project page at /projects/<file-name>.
 // `image` is one screenshot: a path in /public (e.g. "/images/slova.jpg") or a full URL.
-// `icon` is the app's square logo, shown next to the title: a path in /public or a full URL.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -25,7 +24,6 @@ const projects = defineCollection({
     repo: z.url(),
     website: z.url().optional(),
     image: z.object({ src: z.string(), alt: z.string() }).optional(),
-    icon: z.string().optional(),
     order: z.number().default(100),
     draft: z.boolean().default(false),
   }),

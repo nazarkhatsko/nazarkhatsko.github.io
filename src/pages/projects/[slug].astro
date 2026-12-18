@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, tags, repo, website, image, icon } = project.data;
+const { title, summary, tags, repo, website, image } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -20,10 +20,7 @@ const { Content } = await render(project);
     <a class="back-link reveal" href="/"><Icon name="arrow-left" size={14} /> Home</a>
 
     <header class="reveal" style="--i: 1">
-      <div class="title">
-        {icon && <img class="icon" src={icon} alt="" width="56" height="56" decoding="async" />}
-        <h1>{title}</h1>
-      </div>
+      <h1>{title}</h1>
       <p class="summary">{summary}</p>
 
       <div class="meta">
@@ -61,16 +58,6 @@ const { Content } = await render(project);
 
 <style>
   article { position: relative; }
-  .title {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .icon {
-    flex: none;
-    width: 56px;
-    height: 56px;
-  }
   h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.75rem); }
   .summary {
     margin: 0.5rem 0 calc(var(--space) * 1.25);
