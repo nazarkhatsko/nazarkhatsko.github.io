@@ -3,7 +3,7 @@ title: "Fasol"
 summary: "A gentle macOS app that teaches piano one note at a time — it plays a melody, then listens to you play it back."
 tags: ["Swift", "macOS"]
 repo: "https://github.com/nazarkhatsko/fasol.app"
-order: 2
+order: 3
 image:
   src: "/images/fasol.jpg"
   alt: "Fasol practice window with a melody on the staff and a piano keyboard"

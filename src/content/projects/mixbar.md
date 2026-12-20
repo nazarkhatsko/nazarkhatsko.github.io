@@ -3,7 +3,7 @@ title: "MixBar"
 summary: "A tiny macOS menu-bar app for sound, microphone and camera — volume and output for every app, your mic, and a camera preview."
 tags: ["Swift", "macOS"]
 repo: "https://github.com/nazarkhatsko/mixbar.app"
-order: 3
+order: 4
 image:
   src: "/images/mixbar.jpg"
   alt: "MixBar panel in the menu bar with per-app volume sliders and output devices"
