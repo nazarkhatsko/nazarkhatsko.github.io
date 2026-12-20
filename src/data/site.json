@@ -2,8 +2,8 @@
   "name": "Nazar Khatsko",
   "role": "Software Engineer",
   "bio": [
-    "Short intro about yourself goes here: who you are, what you build and what you care about.",
-    "A second line with your current focus — for example, the apps you are building right now."
+    "I build small, focused tools: native macOS apps in Swift like Slova, Fasol and MixBar, and developer tools in Go like Mink Platform, an engine and server for automation flows written in plain YAML.",
+    "Right now I'm working on Mink Platform: making flows easy to write by hand or with Claude, and easy to run anywhere, from a laptop to a fleet of workers."
   ],
   "location": "",
   "email": "n@khatsko.me",
